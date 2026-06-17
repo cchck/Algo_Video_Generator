@@ -1,0 +1,26 @@
+# API keys
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Output (generated videos, audio, data)
+algo/output/
+concept/output/
+output/
+
+# Remotion
+rendering/node_modules/
+rendering/dist/
+rendering/public/*.mp3
+rendering/public/props.json
+rendering/public/thumb_props.json
+
+# Job state
+.current_job.json
+
+# OS
+.DS_Store
+Thumbs.db

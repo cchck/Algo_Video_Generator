@@ -1,0 +1,37 @@
+{
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "index": {
+        "type": "integer",
+        "description": "Slide number, starting from 1"
+      },
+      "type": {
+        "type": "string",
+        "enum": [
+          "TitleSlide",
+          "ProblemSlide",
+          "InsightSlide",
+          "WalkthroughSlide",
+          "CodeSlide",
+          "ComparisonSlide",
+          "SummarySlide"
+        ]
+      },
+      "voice_over_narrative": {
+        "type": "array",
+        "items": { "type": "integer" },
+        "minItems": 2,
+        "maxItems": 2,
+        "description": "Sentence index range [start, end] inclusive"
+      },
+      "props": {
+        "type": "object",
+        "description": "Slide-type-specific properties"
+      }
+    },
+    "required": ["index", "type", "voice_over_narrative", "props"],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,98 @@
+# Knowledge Bank Template — Concept-specific
+# Copy this file when creating a new concept's knowledge bank.
+# Filename should match topic slug, e.g. `rag.yaml`, `redis.yaml`.
+
+# ─── Concept identity ────────────────────────────────────────────
+concept: <SHORT_NAME>           # e.g. "RAG", "Redis", "Deadlock"
+zh_name: <中文名>                # e.g. "检索增强生成"
+category: <CATEGORY>            # ai | database | concurrency | network | algorithm | systems
+one_line_definition: <一句话定义,30字以内>
+
+# ─── Real-world anchors ──────────────────────────────────────────
+# Concrete examples Claude must cite (instead of inventing).
+# Required: each list should have ≥3 entries before this concept is
+# ready for script generation.
+
+real_world_anchors:
+  # Real products using this concept — use in HOOK and APPLICATION
+  product_stories:
+    - text: <产品故事,带年份/版本号>
+      year: <YYYY>
+      actors: [<COMPANY>]
+    # ...
+
+  # Specific numbers / incidents — use in MECHANISM
+  incidents_and_numbers:
+    - text: <带具体数字的事件或事实>
+      year: <YYYY>             # optional
+      actors: [<COMPANY>]      # optional
+
+  # Insider lore — use in INSIGHT
+  insider_lore:
+    - text: <行家才知道的细节/八卦>
+      year: <YYYY>             # optional
+      actors: [<COMPANY/PERSON>]
+
+  # Common misconceptions — use in INSIGHT
+  common_misconceptions:
+    - text: <常见误区>
+      truth: <实际情况>
+
+# ─── Evolution history (timeline) ────────────────────────────────
+# At least 4 entries recommended to trigger an EVOLUTION segment.
+# Order chronologically. Mark key nodes with is_birth / is_current_frontier.
+
+evolution:
+  - year: <YYYY>
+    month: <1-12>              # optional
+    event: <事件描述,一句话>
+    significance: <为啥这一步重要>
+    actors: [<COMPANY/PERSON>]
+    is_birth: false             # true = 概念诞生节点
+    is_current_frontier: false  # true = 当前前沿
+  # ...
+
+# ─── Analogy candidates ──────────────────────────────────────────
+# Real-life parallels Claude can pick from. Best one becomes the
+# core analogy of the video.
+
+analogy_candidates:
+  - title: <类比名,如"开卷考试">
+    description: <一两句话说清这个类比怎么对应>
+    mapping:                   # 对应关系（关键！让 Claude 知道怎么用）
+      <概念组件A>: <类比里的对应物>
+      <概念组件B>: <类比里的对应物>
+    why_it_works: <为啥这个类比好>
+  # ...
+
+# ─── Mechanism breakdown ─────────────────────────────────────────
+# Internal workings, split into 3-5 steps. Each step is one slide.
+
+mechanism_steps:
+  - step: 1
+    name: <步骤名,如"切书">
+    en: <英文术语,如"chunking">
+    description: <一句话讲这步干啥>
+    visual_hint: <视频里这步应该如何可视化>
+  # ...
+
+# ─── Common interview/usage questions ────────────────────────────
+# Optional. Used to generate "INSIGHT" or "Q&A" segments.
+
+interview_questions:
+  - question: <常见面试/讨论问题>
+    answer_sketch: <答题要点,几句话>
+
+# ─── Related concepts ────────────────────────────────────────────
+# For cross-linking videos in the series (next-episode hooks)
+
+related_concepts:
+  prerequisites: [<这个概念之前观众需要懂的>]
+  builds_on: [<本概念基础上的进阶题材>]
+  contrasts_with: [<跟啥经常被对比/混淆>]
+
+# ─── Metadata ────────────────────────────────────────────────────
+meta:
+  created_at: <YYYY-MM-DD>
+  status: draft                # draft | reviewed | locked
+  notes: <你的私人备注>

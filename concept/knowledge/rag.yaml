@@ -1,0 +1,197 @@
+concept: RAG
+zh_name: 检索增强生成
+category: ai
+one_line_definition: 让 AI 在回答前先检索相关资料，相当于开卷考试
+
+# ─── Real-world anchors ──────────────────────────────────────────
+
+real_world_anchors:
+  product_stories:
+    - text: "Cursor 在 2024 年 7 月发布 0.40 版本，支持索引整个代码仓库，是 AI IDE 体验的里程碑"
+      year: 2024
+      actors: [cursor]
+    - text: "ChatGPT Plus 的'上传 PDF 问答'功能本质就是 RAG，背后用 OpenAI 的 text-embedding-3 模型"
+      year: 2023
+      actors: [openai]
+    - text: "Notion AI 用 RAG 让用户跨 workspace 搜索自己的笔记，是企业知识管理 AI 化的代表"
+      year: 2023
+      actors: [notion_ai]
+    - text: "Anthropic 的 Claude Projects 让你扔进 200K tokens 的文档，背后是 RAG + 长上下文混合方案"
+      year: 2024
+      actors: [anthropic]
+    - text: "Perplexity 用 RAG + 实时网页搜索做成了 AI 搜索引擎，与 Google 竞争"
+      year: 2022
+      actors: [perplexity]
+
+  incidents_and_numbers:
+    - text: "GPT-4o 上下文窗口 128K tokens，但企业级文档常达到几百万 tokens，必须切分检索"
+      actors: [openai]
+    - text: "Pinecone（向量数据库公司）2023 年 4 月完成 1 亿美元 B 轮，估值 7.5 亿美元"
+      year: 2023
+      actors: [pinecone]
+    - text: "Anthropic 在 2024 年 9 月公布数据：contextual retrieval 比朴素 RAG 准确率高 49%"
+      year: 2024
+      actors: [anthropic]
+    - text: "向量数据库赛道 2024 年累计融资超过 20 亿美元，是 AI infra 最热的一块"
+      year: 2024
+
+  insider_lore:
+    - text: "RAG 这个名字来自 2020 年 5 月 Facebook AI 的论文，作者 Patrick Lewis 当时不是名人，论文刚发表时几乎没人转发"
+      year: 2020
+      actors: [facebook-ai, patrick-lewis]
+    - text: "OpenAI 的 text-embedding-3 模型有 small 和 large 两个版本，实测在多数 RAG 场景下 small 已经够用，价格差 6.5 倍"
+      actors: [openai]
+    - text: "RAG 圈子里有句话：'切书的方式决定 80% 的最终效果'，比换 embedding 模型重要得多"
+    - text: "Anthropic 内部主要用 contextual retrieval（给每个 chunk 加上下文），而非朴素 RAG"
+      actors: [anthropic]
+
+  common_misconceptions:
+    - text: "以为 RAG 是大模型内部的一部分"
+      truth: "RAG 是大模型外面套的工程组件，跟模型本身解耦"
+    - text: "以为 embedding 维度越高效果越好"
+      truth: "OpenAI text-embedding-3 small（1536维）和 large（3072维）实测差距常常在 5% 以内"
+    - text: "以为切文档随便按字数切就行"
+      truth: "按语义/段落切比按字数切准确率能高 20-30%，是 RAG 工程化的核心活"
+
+# ─── Evolution history ──────────────────────────────────────────
+
+evolution:
+  - year: 2017
+    month: 6
+    event: "Google 发表 Transformer 论文 'Attention Is All You Need'"
+    significance: "注意力机制为语义向量化奠基"
+    actors: [google]
+    is_birth: false
+    is_current_frontier: false
+
+  - year: 2018
+    month: 10
+    event: "Google 发布 BERT，首个大规模预训练语言模型"
+    significance: "embedding 质量飞跃，'语义相似度'变成工程可用"
+    actors: [google]
+
+  - year: 2020
+    month: 5
+    event: "Facebook AI 发表 RAG 论文，作者 Patrick Lewis"
+    significance: "首次把'检索 + 生成'写成范式，但当时几乎无人关注"
+    actors: [facebook-ai, patrick-lewis]
+    is_birth: true
+
+  - year: 2022
+    month: 11
+    event: "OpenAI 发布 ChatGPT，AI 进入大众视野"
+    significance: "知识截止日痛点暴露，市场突然急需让 AI 知道私有数据，RAG 需求井喷"
+    actors: [openai]
+
+  - year: 2023
+    month: 4
+    event: "Pinecone 完成 1 亿美元 B 轮，估值 7.5 亿美元"
+    significance: "向量数据库赛道正式起飞，RAG 工程化基础设施成熟"
+    actors: [pinecone]
+
+  - year: 2024
+    month: 7
+    event: "Cursor 0.40 上线，支持索引整个代码仓库"
+    significance: "RAG 从'AI 工程师才懂'变成普通用户日常体验"
+    actors: [cursor]
+
+  - year: 2024
+    month: 9
+    event: "Anthropic 推出 Contextual Retrieval，准确率比朴素 RAG 高 49%"
+    significance: "朴素切书 + embedding 开始过时，RAG 2.0 起步"
+    actors: [anthropic]
+    is_current_frontier: true
+
+# ─── Analogy candidates ──────────────────────────────────────────
+
+analogy_candidates:
+  - title: "开卷考试 vs 闭卷考试"
+    description: "普通 ChatGPT 是闭卷，只能凭训练时记住的知识答题；RAG 是开卷，允许翻书"
+    mapping:
+      LLM: 考生
+      "原始训练数据": 考前背的书
+      "私有文档": 考场上发的开卷资料
+      "embedding 索引": 资料的目录
+      "检索 chunks": 翻书查找的过程
+      "生成答案": 综合考前记忆 + 翻书结果作答
+    why_it_works: "所有人都考过试，'开卷 vs 闭卷'是普通人秒懂的二分对比，且'翻书'的细节正好对应 RAG 的核心机制"
+
+  - title: "图书馆找书"
+    description: "AI 是个聪明的图书馆员，问题来了先按主题找到相关的几本书，再读完给你答案"
+    mapping:
+      embedding: 图书索引/卡片目录
+      "向量数据库": 索引系统本身
+      "检索 top-k": 馆员一次抱几本相关书
+      LLM: 馆员
+    why_it_works: "图书馆比喻直观但稍嫌平淡，备选"
+
+  - title: "餐厅厨师查菜谱"
+    description: "厨师不可能记住所有菜，遇到顾客点稀有菜时他翻菜谱"
+    mapping:
+      LLM: 厨师
+      "训练知识": 厨师本身的厨艺基础
+      "私有文档": 菜谱书
+      "检索": 翻到正确那一页
+    why_it_works: "餐厅场景生动，但映射不如开卷考试干净"
+
+# ─── Mechanism breakdown ────────────────────────────────────────
+
+mechanism_steps:
+  - step: 1
+    name: "切书"
+    en: chunking
+    description: "把原始文档切成 200-800 字的小片段，因为 AI 一次只能看有限内容"
+    visual_hint: "一本厚书被切成一堆小卡片，每张卡片飘动起来"
+
+  - step: 2
+    name: "建索引"
+    en: embedding
+    description: "每个小片段通过 embedding 模型变成一组数字向量，意思相近的片段向量也相近"
+    visual_hint: "卡片飞进一个 3D 坐标空间，相似的卡片自动聚集"
+
+  - step: 3
+    name: "存进向量库"
+    en: vector store
+    description: "把所有向量存进向量数据库，支持快速'找最近的 K 个'查询"
+    visual_hint: "卡片落进一个像图书馆抽屉的索引结构"
+
+  - step: 4
+    name: "检索"
+    en: retrieval
+    description: "用户提问时，问题也变成向量，找出距离最近的 3-5 个文档片段"
+    visual_hint: "问题坐标 → 命中 3 张卡片高亮"
+
+  - step: 5
+    name: "生成"
+    en: generation
+    description: "把检索到的片段 + 原问题一起送给 LLM，让它综合作答"
+    visual_hint: "3 张卡片 + 问题 → 拼进 prompt → AI 给出最终答案"
+
+# ─── Interview / discussion questions ──────────────────────────
+
+interview_questions:
+  - question: "RAG 和 fine-tuning 各自适用什么场景？"
+    answer_sketch: "RAG 适合知识频繁更新、需要溯源的场景；fine-tuning 适合改变模型风格/格式偏好。两者可以共存。"
+
+  - question: "为啥不能直接把整本文档塞进 prompt？"
+    answer_sketch: "1) 上下文窗口有限；2) 每次推理都重新读太贵；3) 噪音过大会降低准确率。"
+
+  - question: "切 chunk 时按什么策略？"
+    answer_sketch: "三种主流：按字数（简单粗暴）、按语义段落（更准但慢）、按结构（代码/Markdown 按 AST）。"
+
+  - question: "如何评价一个 RAG 系统的好坏？"
+    answer_sketch: "看三个指标：检索召回率（找回了相关 chunk 吗）、生成准确率（答案对吗）、引用可追溯性（能指回原文吗）。"
+
+# ─── Related concepts ──────────────────────────────────────────
+
+related_concepts:
+  prerequisites: [embedding, vector_database, llm]
+  builds_on: [contextual_retrieval, rerank, agent]
+  contrasts_with: [fine-tuning, long-context, prompt-engineering]
+
+# ─── Metadata ──────────────────────────────────────────────────
+
+meta:
+  created_at: 2026-06-15
+  status: reviewed
+  notes: "首集种子，手填的 gold standard。后续概念让 Claude 仿照这个质量生成。"

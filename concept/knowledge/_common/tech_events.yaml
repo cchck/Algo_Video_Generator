@@ -1,0 +1,85 @@
+# Shared timeline of major tech events — referenced across concepts.
+# Each entry can be cited in HOOK or EVOLUTION segments by year/event id.
+
+events:
+  - id: transformer_2017
+    year: 2017
+    month: 6
+    title: "Google 发表 Transformer 论文"
+    paper: "Attention Is All You Need"
+    actors: [google, vaswani]
+    significance: "现代 LLM 的奠基论文"
+    related_concepts: [transformer, llm, embedding]
+
+  - id: bert_2018
+    year: 2018
+    month: 10
+    title: "Google 发布 BERT"
+    actors: [google]
+    significance: "首个大规模预训练模型，embedding 质量飞跃"
+    related_concepts: [embedding, llm, rag]
+
+  - id: rag_paper_2020
+    year: 2020
+    month: 5
+    title: "Facebook 发表 RAG 论文"
+    paper: "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"
+    actors: [facebook-ai, patrick-lewis]
+    significance: "首次正式提出 RAG 范式，当时几乎无人关注"
+    related_concepts: [rag, llm]
+
+  - id: chatgpt_launch_2022
+    year: 2022
+    month: 11
+    title: "OpenAI 发布 ChatGPT"
+    actors: [openai]
+    significance: "AI 进入大众视野，知识截止日痛点暴露"
+    related_concepts: [llm, rag, prompt]
+
+  - id: pinecone_funding_2023
+    year: 2023
+    month: 4
+    title: "Pinecone 完成 1 亿美元 B 轮，估值 7.5 亿"
+    actors: [pinecone]
+    significance: "向量数据库赛道正式起飞"
+    related_concepts: [vector-db, rag]
+
+  - id: cursor_v04_2024
+    year: 2024
+    month: 7
+    title: "Cursor 0.40 上线，支持整仓库索引"
+    actors: [cursor]
+    significance: "AI IDE 体验里程碑，把 RAG 用在代码上"
+    related_concepts: [rag, code-search]
+
+  - id: anthropic_contextual_retrieval_2024
+    year: 2024
+    month: 9
+    title: "Anthropic 推出 Contextual Retrieval"
+    actors: [anthropic]
+    significance: "比朴素 RAG 准确率高 49%，朴素 RAG 开始过时"
+    related_concepts: [rag]
+
+  - id: redis_license_2024
+    year: 2024
+    month: 3
+    title: "Redis 改 license 引爆社区，被 fork 出 Valkey"
+    actors: [redis_inc, linux-foundation]
+    significance: "开源协议商业化矛盾的标志事件"
+    related_concepts: [redis, open-source]
+
+  - id: deadlock_goldman_2010
+    year: 2010
+    month: 5
+    title: "Flash Crash：纽交所道指 5 分钟暴跌 9%"
+    actors: [goldman-sachs, nyse]
+    significance: "据信涉及交易系统死锁，损失估约 1 万亿美元市值"
+    related_concepts: [deadlock, concurrency]
+
+  - id: mcp_launch_2024
+    year: 2024
+    month: 11
+    title: "Anthropic 发布 MCP (Model Context Protocol)"
+    actors: [anthropic]
+    significance: "AI 接外部工具的标准化尝试，3 个月后 OpenAI 跟进"
+    related_concepts: [mcp, agent]

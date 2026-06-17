@@ -1,0 +1,25 @@
+{
+  "name": "algo-video-rendering",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "render": "remotion render AlgoVideo",
+    "render:json": "tsx src/render-from-json.ts"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.301",
+    "@remotion/google-fonts": "^4.0.475",
+    "@remotion/player": "4.0.301",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "react-syntax-highlighter": "^15.6.1",
+    "remotion": "4.0.301"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.0",
+    "@types/react-syntax-highlighter": "^15.5.13",
+    "tsx": "^4.19.0",
+    "typescript": "^5.8.0"
+  }
+}
